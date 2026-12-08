@@ -14,13 +14,38 @@ public static class FarZoomPawnLodBootstrap
     static FarZoomPawnLodBootstrap()
     {
         new Harmony(HarmonyId).PatchAll(Assembly.GetExecutingAssembly());
-        Log.Message("[Far Zoom Pawn LOD] Active. Detailed pawn rendering will be skipped only when the vanilla far-zoom silhouette is visible.");
+        MethodBase target = AccessTools.Method(typeof(PawnRenderer), nameof(PawnRenderer.RenderPawnAt));
+        Patches patchInfo = target == null ? null : Harmony.GetPatchInfo(target);
+        bool lodPatchInstalled = false;
+        if (patchInfo != null)
+        {
+            foreach (Patch patch in patchInfo.Prefixes)
+            {
+                if (patch.owner == HarmonyId)
+                {
+                    lodPatchInstalled = true;
+                    break;
+                }
+            }
+        }
+
+        if (lodPatchInstalled)
+        {
+            Log.Message("[Far Zoom Pawn LOD] Active. PawnRenderer.RenderPawnAt LOD prefix verified.");
+        }
+        else
+        {
+            Log.Error("[Far Zoom Pawn LOD] Failed to verify the PawnRenderer.RenderPawnAt LOD prefix.");
+        }
     }
 }
 
-[HarmonyPatch(typeof(Pawn), nameof(Pawn.DynamicDrawPhaseAt))]
+[HarmonyPatch(typeof(PawnRenderer), nameof(PawnRenderer.RenderPawnAt))]
 public static class FarZoomPawnLodPatch
 {
+    private static readonly AccessTools.FieldRef<PawnRenderer, Pawn> PawnRef =
+        AccessTools.FieldRefAccess<PawnRenderer, Pawn>("pawn");
+
     private static readonly AccessTools.FieldRef<PawnRenderer, Graphic> SilhouetteGraphicRef =
         AccessTools.FieldRefAccess<PawnRenderer, Graphic>("silhouetteGraphic");
 
@@ -35,21 +60,15 @@ public static class FarZoomPawnLodPatch
 
     [HarmonyPrefix]
     [HarmonyPriority(Priority.First)]
-    private static bool SkipDetailedRenderAtMaximumZoom(Pawn __instance, DrawPhase phase, Vector3 drawLoc)
+    private static bool SkipDetailedRenderAtMaximumZoom(PawnRenderer __instance, Vector3 drawLoc)
     {
-        // Initialization is cheap after the first pass and supplies the fallback body graphic used by some animals.
-        if (phase == DrawPhase.EnsureInitialized)
-        {
-            return true;
-        }
-
         FarZoomPawnLodSettings settings = FarZoomPawnLodMod.Settings;
         if (settings == null || !settings.enabled)
         {
             return true;
         }
 
-        Pawn pawn = __instance;
+        Pawn pawn = PawnRef(__instance);
         if (pawn == null || !pawn.Spawned || pawn.Dead)
         {
             return true;
@@ -66,14 +85,9 @@ public static class FarZoomPawnLodPatch
             return true;
         }
 
-        if (phase == DrawPhase.ParallelPreDraw)
-        {
-            // ParallelPreDraw runs on worker threads. Use only immutable preference/definition data here;
-            // the complete vanilla visibility check is performed later on the main draw thread.
-            return !IsFarZoomSilhouetteCandidate(pawn);
-        }
-
-        if (phase != DrawPhase.Draw)
+        // RenderPawnAt normally receives fresh pre-render results from the parallel draw pass.
+        // Keep the vanilla path in the developer-only single-threaded drawing mode, where that pass is absent.
+        if (DebugViewSettings.singleThreadedDrawing)
         {
             return true;
         }
@@ -81,12 +95,6 @@ public static class FarZoomPawnLodPatch
         // This is the same vanilla eligibility check used by DynamicDrawManager for the white far-zoom silhouette.
         // It also excludes screenshot mode, hidden pawns, fogged enemies and non-silhouette highlight styles.
         if (!SilhouetteUtility.ShouldDrawSilhouette(pawn))
-        {
-            return true;
-        }
-
-        PawnRenderer renderer = pawn.Drawer?.renderer;
-        if (renderer == null)
         {
             return true;
         }
@@ -105,8 +113,8 @@ public static class FarZoomPawnLodPatch
             }
             else
             {
-                renderer.EnsureGraphicsInitialized();
-                silhouetteGraphic = renderer.BodyGraphic;
+                __instance.EnsureGraphicsInitialized();
+                silhouetteGraphic = __instance.BodyGraphic;
             }
         }
 
@@ -115,8 +123,8 @@ public static class FarZoomPawnLodPatch
             return true;
         }
 
-        SilhouetteGraphicRef(renderer) = silhouetteGraphic;
-        SilhouettePosRef(renderer) = drawLoc;
+        SilhouetteGraphicRef(__instance) = silhouetteGraphic;
+        SilhouettePosRef(__instance) = drawLoc;
 
         if (humanlike)
         {
@@ -128,12 +136,5 @@ public static class FarZoomPawnLodPatch
         }
 
         return false;
-    }
-
-    private static bool IsFarZoomSilhouetteCandidate(Pawn pawn)
-    {
-        return Prefs.HighlightStyleMode == HighlightStyleMode.Silhouettes
-            && pawn.def.drawHighlight
-            && SilhouetteUtility.CanHighlightAny();
     }
 }

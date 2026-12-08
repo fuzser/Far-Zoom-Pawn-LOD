@@ -3,7 +3,7 @@
   <name>Far Zoom Pawn LOD</name>
   <author>WorldLeader</author>
   <packageId>worldleader.farzoompawnlod</packageId>
-  <modVersion>1.1.2</modVersion>
+  <modVersion>1.1.3</modVersion>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
@@ -16,11 +16,11 @@ The mod does not alter pawn AI, pathfinding, simulation ticks or save data. It i
 
 An optional setting can disable angle-dependent real-time sun shadows. It hides the dynamic map sun-shadow layer and skips dynamic pawn/object sun shadows without changing indoor lighting, roofs, fog or silhouettes. This option is disabled by default.
 
-Version 1.1.2 moves the far-zoom hook to Waylith's virtual Pawn draw entry so the optimization cannot be bypassed by JIT inlining of PawnRenderer's wrapper method.
+Version 1.1.3 patches the large PawnRenderer.RenderPawnAt implementation directly and verifies the installed Harmony prefix at startup. This avoids Waylith/JIT bypassing smaller wrapper methods.
 
 Requires Harmony. Load after Harmony.
 
-Version: 1.1.2. RimWorld 1.7 only.
+Version: 1.1.3. RimWorld 1.7 only.
 
 
 Far Zoom Pawn LOD 是一个专注于 RimWorld 1.7 的渲染优化模组。在最大镜头缩放下，原版游戏会先正常绘制每个可见 Pawn，再在上面叠加白色轮廓。本模组只在该原版轮廓实际生效时，跳过底层的 Pawn 细节绘制。
@@ -31,11 +31,11 @@ Far Zoom Pawn LOD 是一个专注于 RimWorld 1.7 的渲染优化模组。在最
 
 可选设置可以禁用随太阳角度变化的实时日照阴影。它会隐藏动态地图日照阴影层，并跳过 Pawn/物体的动态日照阴影，但不会改变室内照明、屋顶、雾或轮廓。该选项默认关闭。
 
-1.1.2 将远镜头补丁上移到 Waylith 的 Pawn 虚拟绘制入口，避免 PawnRenderer 包装方法被 JIT 内联后绕过优化。
+1.1.3 直接补丁大型 PawnRenderer.RenderPawnAt 实现，并在启动时验证 Harmony 前缀已经安装，避免 Waylith/JIT 绕过较小的包装方法。
 
 需要 Harmony，并应在 Harmony 之后加载。
 
-版本：1.1.2。仅支持 RimWorld 1.7。</description>
+版本：1.1.3。仅支持 RimWorld 1.7。</description>
   <modDependencies>
     <li>
       <packageId>brrainz.harmony</packageId>
