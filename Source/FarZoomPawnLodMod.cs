@@ -57,7 +57,8 @@ public sealed class FarZoomPawnLodMod : Mod
         listing.Label("FZPL_DiagnosticStats".Translate(
             FarZoomPawnLodPatch.DispatcherCalls,
             FarZoomPawnLodPatch.PawnDrawCandidates,
-            FarZoomPawnLodPatch.SilhouetteRejected));
+            FarZoomPawnLodPatch.SilhouetteRejected,
+            FarZoomPawnLodPatch.CameraPlusMarkerSkips));
         listing.End();
     }
 }

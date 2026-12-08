@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <FZPL_SettingsCategory>远镜头 Pawn LOD</FZPL_SettingsCategory>
-  <FZPL_Description>只在原版最大缩放白色轮廓可见时，跳过 Pawn 的底层细节绘制。</FZPL_Description>
+  <FZPL_Description>在原版远镜头轮廓或 Camera+ 标记接管显示时，跳过 Pawn 的底层细节绘制。</FZPL_Description>
   <FZPL_Enabled>启用远镜头 LOD 优化</FZPL_Enabled>
   <FZPL_EnabledTooltip>修改会立即生效；正常和中距离镜头永远不会改变。</FZPL_EnabledTooltip>
   <FZPL_OptimizeHumanlikes>优化人物</FZPL_OptimizeHumanlikes>
@@ -12,5 +12,5 @@
   <FZPL_DisableRealtimeSunShadows>禁用实时日照阴影</FZPL_DisableRealtimeSunShadows>
   <FZPL_DisableRealtimeSunShadowsTooltip>隐藏随太阳角度变化的动态地图日照阴影层，并跳过 Pawn/物体的动态日照阴影。不会改变室内照明、屋顶、雾或轮廓。默认关闭。</FZPL_DisableRealtimeSunShadowsTooltip>
   <FZPL_SessionStats>本次会话已跳过的细节绘制 — 人物：{0}；动物：{1}</FZPL_SessionStats>
-  <FZPL_DiagnosticStats>诊断 — 分发器调用：{0}；Pawn 绘制候选：{1}；轮廓条件拒绝：{2}</FZPL_DiagnosticStats>
+  <FZPL_DiagnosticStats>诊断 — 分发器调用：{0}；Pawn 绘制候选：{1}；原版轮廓拒绝：{2}；Camera+ 标记跳过：{3}</FZPL_DiagnosticStats>
 </LanguageData>

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Reflection;
@@ -33,7 +34,10 @@ public static class FarZoomPawnLodBootstrap
 
         if (lodPatchInstalled && FarZoomPawnLodPatch.ReplacedDispatchCalls >= 2)
         {
-            Log.Message($"[Far Zoom Pawn LOD] Active. Dynamic draw dispatcher installed; replaced {FarZoomPawnLodPatch.ReplacedDispatchCalls} call sites.");
+            string cameraPlusStatus = FarZoomPawnLodPatch.CameraPlusIntegrationAvailable
+                ? " Camera+ marker integration linked."
+                : string.Empty;
+            Log.Message($"[Far Zoom Pawn LOD] Active. Dynamic draw dispatcher installed; replaced {FarZoomPawnLodPatch.ReplacedDispatchCalls} call sites.{cameraPlusStatus}");
         }
         else
         {
@@ -59,6 +63,9 @@ public static class FarZoomPawnLodPatch
     private static long dispatcherCalls;
     private static long pawnDrawCandidates;
     private static long silhouetteRejected;
+    private static long cameraPlusMarkerSkips;
+
+    private static readonly Func<Pawn, bool> CameraPlusShouldRenderPawn = ResolveCameraPlusShouldRenderPawn();
 
     internal static int ReplacedDispatchCalls { get; private set; }
 
@@ -67,6 +74,8 @@ public static class FarZoomPawnLodPatch
     public static long DispatcherCalls => Interlocked.Read(ref dispatcherCalls);
     public static long PawnDrawCandidates => Interlocked.Read(ref pawnDrawCandidates);
     public static long SilhouetteRejected => Interlocked.Read(ref silhouetteRejected);
+    public static long CameraPlusMarkerSkips => Interlocked.Read(ref cameraPlusMarkerSkips);
+    internal static bool CameraPlusIntegrationAvailable => CameraPlusShouldRenderPawn != null;
 
     [HarmonyTranspiler]
     [HarmonyPriority(Priority.First)]
@@ -131,6 +140,17 @@ public static class FarZoomPawnLodPatch
             return false;
         }
 
+        // Camera+ replaces distant pawns with its own marker and deliberately forces
+        // SilhouetteUtility.ShouldDrawSilhouette to false while that marker is active.
+        // Reuse Camera+'s own decision so we can stop the higher-level pawn draw path
+        // without interfering with the marker rendered by its DrawDynamicThings postfix.
+        if (CameraPlusOwnsPawnDisplay(pawn))
+        {
+            CountSkippedDraw(humanlike);
+            Interlocked.Increment(ref cameraPlusMarkerSkips);
+            return true;
+        }
+
         // This is the same vanilla eligibility check used by DynamicDrawManager for the white far-zoom silhouette.
         // It also excludes screenshot mode, hidden pawns, fogged enemies and non-silhouette highlight styles.
         if (!SilhouetteUtility.ShouldDrawSilhouette(pawn))
@@ -172,6 +192,13 @@ public static class FarZoomPawnLodPatch
         SilhouetteGraphicRef(renderer) = silhouetteGraphic;
         SilhouettePosRef(renderer) = drawLoc;
 
+        CountSkippedDraw(humanlike);
+
+        return true;
+    }
+
+    private static void CountSkippedDraw(bool humanlike)
+    {
         if (humanlike)
         {
             Interlocked.Increment(ref skippedHumanlikeDraws);
@@ -180,7 +207,47 @@ public static class FarZoomPawnLodPatch
         {
             Interlocked.Increment(ref skippedAnimalDraws);
         }
+    }
 
-        return true;
+    private static Func<Pawn, bool> ResolveCameraPlusShouldRenderPawn()
+    {
+        Type dotTools = AccessTools.TypeByName("CameraPlus.DotTools");
+        MethodInfo method = dotTools == null
+            ? null
+            : AccessTools.Method(dotTools, "ShouldRenderPawn", new[] { typeof(Pawn) });
+        if (method == null)
+        {
+            return null;
+        }
+
+        try
+        {
+            return (Func<Pawn, bool>)Delegate.CreateDelegate(typeof(Func<Pawn, bool>), method);
+        }
+        catch (Exception exception)
+        {
+            Log.Warning($"[Far Zoom Pawn LOD] Camera+ was detected, but its marker decision could not be linked: {exception.Message}");
+            return null;
+        }
+    }
+
+    private static bool CameraPlusOwnsPawnDisplay(Pawn pawn)
+    {
+        if (CameraPlusShouldRenderPawn == null)
+        {
+            return false;
+        }
+
+        try
+        {
+            return !CameraPlusShouldRenderPawn(pawn);
+        }
+        catch (Exception exception)
+        {
+            Log.WarningOnce(
+                $"[Far Zoom Pawn LOD] Camera+ marker decision failed; falling back to vanilla rendering: {exception.Message}",
+                197421631);
+            return false;
+        }
     }
 }
