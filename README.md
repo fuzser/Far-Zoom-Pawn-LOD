@@ -27,6 +27,8 @@ dotnet build .\FarZoomPawnLOD.csproj -c Release
 
 The release assembly is written to `1.7/Assemblies`.
 
+`LoadFolders.xml` loads both the runtime root (metadata-independent languages) and the `1.7` assembly folder.
+
 ## License
 
 MIT

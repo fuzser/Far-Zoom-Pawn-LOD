@@ -3,7 +3,7 @@
   <name>Far Zoom Pawn LOD</name>
   <author>WorldLeader</author>
   <packageId>worldleader.farzoompawnlod</packageId>
-  <modVersion>1.1.0</modVersion>
+  <modVersion>1.1.1</modVersion>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
@@ -18,7 +18,7 @@ An optional setting can disable angle-dependent real-time sun shadows. It hides 
 
 Requires Harmony. Load after Harmony.
 
-Version: 1.1.0. RimWorld 1.7 only.
+Version: 1.1.1. RimWorld 1.7 only.
 
 
 Far Zoom Pawn LOD 是一个专注于 RimWorld 1.7 的渲染优化模组。在最大镜头缩放下，原版游戏会先正常绘制每个可见 Pawn，再在上面叠加白色轮廓。本模组只在该原版轮廓实际生效时，跳过底层的 Pawn 细节绘制。
@@ -31,7 +31,7 @@ Far Zoom Pawn LOD 是一个专注于 RimWorld 1.7 的渲染优化模组。在最
 
 需要 Harmony，并应在 Harmony 之后加载。
 
-版本：1.1.0。仅支持 RimWorld 1.7。</description>
+版本：1.1.1。仅支持 RimWorld 1.7。</description>
   <modDependencies>
     <li>
       <packageId>brrainz.harmony</packageId>
