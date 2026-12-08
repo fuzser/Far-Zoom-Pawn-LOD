@@ -8,5 +8,8 @@
   <FZPL_OptimizeAnimals>优化动物</FZPL_OptimizeAnimals>
   <FZPL_KeepSelectedDetailed>保留选中 Pawn 的完整细节</FZPL_KeepSelectedDetailed>
   <FZPL_KeepSelectedDetailedTooltip>即使在最大缩放下，被选中的 Pawn 也会使用正常绘制。</FZPL_KeepSelectedDetailedTooltip>
+  <FZPL_ShadowSection>可选阴影优化</FZPL_ShadowSection>
+  <FZPL_DisableRealtimeSunShadows>禁用实时日照阴影</FZPL_DisableRealtimeSunShadows>
+  <FZPL_DisableRealtimeSunShadowsTooltip>隐藏随太阳角度变化的动态地图日照阴影层，并跳过 Pawn/物体的动态日照阴影。不会改变室内照明、屋顶、雾或轮廓。默认关闭。</FZPL_DisableRealtimeSunShadowsTooltip>
   <FZPL_SessionStats>本次会话已跳过的细节绘制 — 人物：{0}；动物：{1}</FZPL_SessionStats>
 </LanguageData>

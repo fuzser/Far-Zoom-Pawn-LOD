@@ -9,6 +9,7 @@ public sealed class FarZoomPawnLodSettings : ModSettings
     public bool optimizeHumanlikes = true;
     public bool optimizeAnimals = true;
     public bool keepSelectedDetailed = true;
+    public bool disableRealtimeSunShadows;
 
     public override void ExposeData()
     {
@@ -16,6 +17,7 @@ public sealed class FarZoomPawnLodSettings : ModSettings
         Scribe_Values.Look(ref optimizeHumanlikes, "optimizeHumanlikes", true);
         Scribe_Values.Look(ref optimizeAnimals, "optimizeAnimals", true);
         Scribe_Values.Look(ref keepSelectedDetailed, "keepSelectedDetailed", true);
+        Scribe_Values.Look(ref disableRealtimeSunShadows, "disableRealtimeSunShadows", false);
     }
 }
 
@@ -44,6 +46,10 @@ public sealed class FarZoomPawnLodMod : Mod
         listing.CheckboxLabeled("FZPL_OptimizeAnimals".Translate(), ref Settings.optimizeAnimals);
         listing.CheckboxLabeled("FZPL_KeepSelectedDetailed".Translate(), ref Settings.keepSelectedDetailed,
             "FZPL_KeepSelectedDetailedTooltip".Translate());
+        listing.GapLine();
+        listing.Label("FZPL_ShadowSection".Translate());
+        listing.CheckboxLabeled("FZPL_DisableRealtimeSunShadows".Translate(), ref Settings.disableRealtimeSunShadows,
+            "FZPL_DisableRealtimeSunShadowsTooltip".Translate());
         listing.GapLine();
         listing.Label("FZPL_SessionStats".Translate(
             FarZoomPawnLodPatch.SkippedHumanlikeDraws,

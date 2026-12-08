@@ -3,7 +3,7 @@
   <name>Far Zoom Pawn LOD</name>
   <author>WorldLeader</author>
   <packageId>worldleader.farzoompawnlod</packageId>
-  <modVersion>1.0.0</modVersion>
+  <modVersion>1.1.0</modVersion>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
@@ -14,9 +14,11 @@ Humanlikes and animals can be toggled independently. Selected pawns remain detai
 
 The mod does not alter pawn AI, pathfinding, simulation ticks or save data. It is safe to add or remove from an existing save. Session counters in Mod Settings show how many detailed humanlike and animal draws were skipped.
 
+An optional setting can disable angle-dependent real-time sun shadows. It hides the dynamic map sun-shadow layer and skips dynamic pawn/object sun shadows without changing indoor lighting, roofs, fog or silhouettes. This option is disabled by default.
+
 Requires Harmony. Load after Harmony.
 
-Version: 1.0.0. RimWorld 1.7 only.
+Version: 1.1.0. RimWorld 1.7 only.
 
 
 Far Zoom Pawn LOD 是一个专注于 RimWorld 1.7 的渲染优化模组。在最大镜头缩放下，原版游戏会先正常绘制每个可见 Pawn，再在上面叠加白色轮廓。本模组只在该原版轮廓实际生效时，跳过底层的 Pawn 细节绘制。
@@ -25,9 +27,11 @@ Far Zoom Pawn LOD 是一个专注于 RimWorld 1.7 的渲染优化模组。在最
 
 本模组不会修改 Pawn AI、寻路、模拟 Tick 或存档数据，可以安全地加入或移除现有存档。模组设置中的本次会话计数器会显示跳过了多少次人物与动物细节绘制。
 
+可选设置可以禁用随太阳角度变化的实时日照阴影。它会隐藏动态地图日照阴影层，并跳过 Pawn/物体的动态日照阴影，但不会改变室内照明、屋顶、雾或轮廓。该选项默认关闭。
+
 需要 Harmony，并应在 Harmony 之后加载。
 
-版本：1.0.0。仅支持 RimWorld 1.7。</description>
+版本：1.1.0。仅支持 RimWorld 1.7。</description>
   <modDependencies>
     <li>
       <packageId>brrainz.harmony</packageId>

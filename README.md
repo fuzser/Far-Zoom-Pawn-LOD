@@ -10,6 +10,7 @@ At maximum camera zoom, vanilla still runs the normal visible-pawn render path b
 - Humanlikes and animals can be toggled independently.
 - Selected pawns stay detailed by default.
 - Screenshot mode and non-silhouette highlight styles retain vanilla rendering.
+- An optional, default-off setting disables angle-dependent map and dynamic sun shadows.
 - AI, pathfinding, simulation ticks and save data are untouched.
 - Safe to add or remove from an existing save.
 
