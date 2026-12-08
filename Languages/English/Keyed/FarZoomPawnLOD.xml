@@ -12,4 +12,5 @@
   <FZPL_DisableRealtimeSunShadows>Disable real-time sun shadows</FZPL_DisableRealtimeSunShadows>
   <FZPL_DisableRealtimeSunShadowsTooltip>Hides the angle-dependent dynamic map sun-shadow layer and skips dynamic pawn/object sun shadows. Indoor lighting, roofs, fog and silhouettes are not changed. Disabled by default.</FZPL_DisableRealtimeSunShadowsTooltip>
   <FZPL_SessionStats>Detailed draws skipped this session — humanlikes: {0}; animals: {1}</FZPL_SessionStats>
+  <FZPL_DiagnosticStats>Diagnostics — dispatcher calls: {0}; pawn draw candidates: {1}; silhouette condition rejected: {2}</FZPL_DiagnosticStats>
 </LanguageData>

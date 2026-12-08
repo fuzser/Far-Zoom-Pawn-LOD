@@ -12,4 +12,5 @@
   <FZPL_DisableRealtimeSunShadows>禁用实时日照阴影</FZPL_DisableRealtimeSunShadows>
   <FZPL_DisableRealtimeSunShadowsTooltip>隐藏随太阳角度变化的动态地图日照阴影层，并跳过 Pawn/物体的动态日照阴影。不会改变室内照明、屋顶、雾或轮廓。默认关闭。</FZPL_DisableRealtimeSunShadowsTooltip>
   <FZPL_SessionStats>本次会话已跳过的细节绘制 — 人物：{0}；动物：{1}</FZPL_SessionStats>
+  <FZPL_DiagnosticStats>诊断 — 分发器调用：{0}；Pawn 绘制候选：{1}；轮廓条件拒绝：{2}</FZPL_DiagnosticStats>
 </LanguageData>
