@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <FZPL_SettingsCategory>Far Zoom Pawn LOD</FZPL_SettingsCategory>
+  <FZPL_Description>Skip the detailed pawn render only while the vanilla maximum-zoom silhouette is visible.</FZPL_Description>
+  <FZPL_Enabled>Enable far-zoom LOD optimization</FZPL_Enabled>
+  <FZPL_EnabledTooltip>Changes take effect immediately. Normal and medium camera zoom are never altered.</FZPL_EnabledTooltip>
+  <FZPL_OptimizeHumanlikes>Optimize humanlikes</FZPL_OptimizeHumanlikes>
+  <FZPL_OptimizeAnimals>Optimize animals</FZPL_OptimizeAnimals>
+  <FZPL_KeepSelectedDetailed>Keep selected pawns detailed</FZPL_KeepSelectedDetailed>
+  <FZPL_KeepSelectedDetailedTooltip>Selected pawns use normal rendering even at maximum zoom.</FZPL_KeepSelectedDetailedTooltip>
+  <FZPL_SessionStats>Detailed draws skipped this session — humanlikes: {0}; animals: {1}</FZPL_SessionStats>
+</LanguageData>

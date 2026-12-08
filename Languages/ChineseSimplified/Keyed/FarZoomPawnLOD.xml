@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <FZPL_SettingsCategory>远镜头 Pawn LOD</FZPL_SettingsCategory>
+  <FZPL_Description>只在原版最大缩放白色轮廓可见时，跳过 Pawn 的底层细节绘制。</FZPL_Description>
+  <FZPL_Enabled>启用远镜头 LOD 优化</FZPL_Enabled>
+  <FZPL_EnabledTooltip>修改会立即生效；正常和中距离镜头永远不会改变。</FZPL_EnabledTooltip>
+  <FZPL_OptimizeHumanlikes>优化人物</FZPL_OptimizeHumanlikes>
+  <FZPL_OptimizeAnimals>优化动物</FZPL_OptimizeAnimals>
+  <FZPL_KeepSelectedDetailed>保留选中 Pawn 的完整细节</FZPL_KeepSelectedDetailed>
+  <FZPL_KeepSelectedDetailedTooltip>即使在最大缩放下，被选中的 Pawn 也会使用正常绘制。</FZPL_KeepSelectedDetailedTooltip>
+  <FZPL_SessionStats>本次会话已跳过的细节绘制 — 人物：{0}；动物：{1}</FZPL_SessionStats>
+</LanguageData>
