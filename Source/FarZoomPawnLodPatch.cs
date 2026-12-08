@@ -18,12 +18,9 @@ public static class FarZoomPawnLodBootstrap
     }
 }
 
-[HarmonyPatch(typeof(PawnRenderer), nameof(PawnRenderer.DynamicDrawPhaseAt))]
+[HarmonyPatch(typeof(Pawn), nameof(Pawn.DynamicDrawPhaseAt))]
 public static class FarZoomPawnLodPatch
 {
-    private static readonly AccessTools.FieldRef<PawnRenderer, Pawn> PawnRef =
-        AccessTools.FieldRefAccess<PawnRenderer, Pawn>("pawn");
-
     private static readonly AccessTools.FieldRef<PawnRenderer, Graphic> SilhouetteGraphicRef =
         AccessTools.FieldRefAccess<PawnRenderer, Graphic>("silhouetteGraphic");
 
@@ -38,7 +35,7 @@ public static class FarZoomPawnLodPatch
 
     [HarmonyPrefix]
     [HarmonyPriority(Priority.First)]
-    private static bool SkipDetailedRenderAtMaximumZoom(PawnRenderer __instance, DrawPhase phase, Vector3 drawLoc)
+    private static bool SkipDetailedRenderAtMaximumZoom(Pawn __instance, DrawPhase phase, Vector3 drawLoc)
     {
         // Initialization is cheap after the first pass and supplies the fallback body graphic used by some animals.
         if (phase == DrawPhase.EnsureInitialized)
@@ -52,7 +49,7 @@ public static class FarZoomPawnLodPatch
             return true;
         }
 
-        Pawn pawn = PawnRef(__instance);
+        Pawn pawn = __instance;
         if (pawn == null || !pawn.Spawned || pawn.Dead)
         {
             return true;
@@ -88,6 +85,12 @@ public static class FarZoomPawnLodPatch
             return true;
         }
 
+        PawnRenderer renderer = pawn.Drawer?.renderer;
+        if (renderer == null)
+        {
+            return true;
+        }
+
         Graphic silhouetteGraphic;
         if (humanlike)
         {
@@ -102,8 +105,8 @@ public static class FarZoomPawnLodPatch
             }
             else
             {
-                __instance.EnsureGraphicsInitialized();
-                silhouetteGraphic = __instance.BodyGraphic;
+                renderer.EnsureGraphicsInitialized();
+                silhouetteGraphic = renderer.BodyGraphic;
             }
         }
 
@@ -112,8 +115,8 @@ public static class FarZoomPawnLodPatch
             return true;
         }
 
-        SilhouetteGraphicRef(__instance) = silhouetteGraphic;
-        SilhouettePosRef(__instance) = drawLoc;
+        SilhouetteGraphicRef(renderer) = silhouetteGraphic;
+        SilhouettePosRef(renderer) = drawLoc;
 
         if (humanlike)
         {

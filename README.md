@@ -2,7 +2,7 @@
 
 Far Zoom Pawn LOD is a focused rendering optimization for RimWorld 1.7 Waylith.
 
-At maximum camera zoom, vanilla still runs the normal visible-pawn render path before drawing its white silhouette highlight. This Harmony add-on skips `PawnRenderer` pre-draw and detailed draw work only when `SilhouetteUtility.ShouldDrawSilhouette` confirms that the vanilla silhouette will be shown.
+At maximum camera zoom, vanilla still runs the normal visible-pawn render path before drawing its white silhouette highlight. This Harmony add-on intercepts the virtual `Pawn.DynamicDrawPhaseAt` entry and skips Comp/Renderer pre-draw and detailed draw work only when `SilhouetteUtility.ShouldDrawSilhouette` confirms that the vanilla silhouette will be shown.
 
 ## Safety and scope
 
