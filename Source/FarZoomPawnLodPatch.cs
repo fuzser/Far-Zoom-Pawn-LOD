@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Threading;
 using System.Reflection;
 using System.Reflection.Emit;
 using HarmonyLib;
@@ -49,6 +48,32 @@ public static class FarZoomPawnLodBootstrap
 [HarmonyPatch(typeof(DynamicDrawManager), nameof(DynamicDrawManager.DrawDynamicThings))]
 public static class FarZoomPawnLodPatch
 {
+    public readonly struct DisplayStats
+    {
+        public readonly long SkippedHumanlikes;
+        public readonly long SkippedAnimals;
+        public readonly long DrawDispatches;
+        public readonly long PawnCandidates;
+        public readonly long SilhouetteRejected;
+        public readonly long CameraPlusMarkerSkips;
+
+        public DisplayStats(
+            long skippedHumanlikes,
+            long skippedAnimals,
+            long drawDispatches,
+            long pawnCandidates,
+            long silhouetteRejected,
+            long cameraPlusMarkerSkips)
+        {
+            SkippedHumanlikes = skippedHumanlikes;
+            SkippedAnimals = skippedAnimals;
+            DrawDispatches = drawDispatches;
+            PawnCandidates = pawnCandidates;
+            SilhouetteRejected = silhouetteRejected;
+            CameraPlusMarkerSkips = cameraPlusMarkerSkips;
+        }
+    }
+
     private static readonly AccessTools.FieldRef<PawnRenderer, Pawn> PawnRef =
         AccessTools.FieldRefAccess<PawnRenderer, Pawn>("pawn");
 
@@ -64,18 +89,33 @@ public static class FarZoomPawnLodPatch
     private static long pawnDrawCandidates;
     private static long silhouetteRejected;
     private static long cameraPlusMarkerSkips;
+    private static float nextDisplayStatsRefresh;
+    private static DisplayStats displayStats;
 
     private static readonly Func<Pawn, bool> CameraPlusShouldRenderPawn = ResolveCameraPlusShouldRenderPawn();
 
     internal static int ReplacedDispatchCalls { get; private set; }
 
-    public static long SkippedHumanlikeDraws => Interlocked.Read(ref skippedHumanlikeDraws);
-    public static long SkippedAnimalDraws => Interlocked.Read(ref skippedAnimalDraws);
-    public static long DispatcherCalls => Interlocked.Read(ref dispatcherCalls);
-    public static long PawnDrawCandidates => Interlocked.Read(ref pawnDrawCandidates);
-    public static long SilhouetteRejected => Interlocked.Read(ref silhouetteRejected);
-    public static long CameraPlusMarkerSkips => Interlocked.Read(ref cameraPlusMarkerSkips);
     internal static bool CameraPlusIntegrationAvailable => CameraPlusShouldRenderPawn != null;
+
+    public static DisplayStats GetDisplayStats()
+    {
+        float now = Time.realtimeSinceStartup;
+        if (now < nextDisplayStatsRefresh)
+        {
+            return displayStats;
+        }
+
+        nextDisplayStatsRefresh = now + 1f;
+        displayStats = new DisplayStats(
+            skippedHumanlikeDraws,
+            skippedAnimalDraws,
+            dispatcherCalls,
+            pawnDrawCandidates,
+            silhouetteRejected,
+            cameraPlusMarkerSkips);
+        return displayStats;
+    }
 
     [HarmonyTranspiler]
     [HarmonyPriority(Priority.First)]
@@ -102,11 +142,18 @@ public static class FarZoomPawnLodPatch
 
     public static void DynamicDrawPhaseWithLod(Thing thing, DrawPhase phase)
     {
-        Interlocked.Increment(ref dispatcherCalls);
-
-        if (phase == DrawPhase.Draw && thing is Pawn pawn)
+        // EnsureInitialized and ParallelPreDraw may run on worker threads. Count only
+        // the main-thread Draw phase so diagnostics need no atomic operations.
+        if (phase != DrawPhase.Draw)
         {
-            Interlocked.Increment(ref pawnDrawCandidates);
+            thing.DynamicDrawPhase(phase);
+            return;
+        }
+
+        dispatcherCalls++;
+        if (thing is Pawn pawn)
+        {
+            pawnDrawCandidates++;
             if (TryDrawFarZoomSilhouetteOnly(pawn, pawn.DrawPos))
             {
                 return;
@@ -147,7 +194,7 @@ public static class FarZoomPawnLodPatch
         if (CameraPlusOwnsPawnDisplay(pawn))
         {
             CountSkippedDraw(humanlike);
-            Interlocked.Increment(ref cameraPlusMarkerSkips);
+            cameraPlusMarkerSkips++;
             return true;
         }
 
@@ -155,7 +202,7 @@ public static class FarZoomPawnLodPatch
         // It also excludes screenshot mode, hidden pawns, fogged enemies and non-silhouette highlight styles.
         if (!SilhouetteUtility.ShouldDrawSilhouette(pawn))
         {
-            Interlocked.Increment(ref silhouetteRejected);
+            silhouetteRejected++;
             return false;
         }
 
@@ -201,11 +248,11 @@ public static class FarZoomPawnLodPatch
     {
         if (humanlike)
         {
-            Interlocked.Increment(ref skippedHumanlikeDraws);
+            skippedHumanlikeDraws++;
         }
         else
         {
-            Interlocked.Increment(ref skippedAnimalDraws);
+            skippedAnimalDraws++;
         }
     }
 

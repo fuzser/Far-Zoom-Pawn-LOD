@@ -12,6 +12,9 @@ At maximum camera zoom, vanilla still runs the normal visible-pawn render path b
 - Screenshot mode and non-silhouette highlight styles retain vanilla rendering.
 - Camera+ markers are detected without a hard dependency; Camera+ remains optional.
 - An optional, default-off setting disables angle-dependent map and dynamic sun shadows.
+- Optional, default-off settings replace ordinary idle wandering with stationary waits for colony animals inside enclosed pens and for controlled colony mechs.
+- Penned animals may still seek roof during dangerous weather. Needs, work, charging, escort, combat and combat-mech patrols are not suppressed.
+- Render diagnostics use main-thread counters without atomics and refresh their displayed snapshot at most once per second.
 - AI, pathfinding, simulation ticks and save data are untouched.
 - Safe to add or remove from an existing save.
 

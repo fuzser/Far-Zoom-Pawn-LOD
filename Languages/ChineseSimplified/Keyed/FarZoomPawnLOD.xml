@@ -11,6 +11,12 @@
   <FZPL_ShadowSection>可选阴影优化</FZPL_ShadowSection>
   <FZPL_DisableRealtimeSunShadows>禁用实时日照阴影</FZPL_DisableRealtimeSunShadows>
   <FZPL_DisableRealtimeSunShadowsTooltip>隐藏随太阳角度变化的动态地图日照阴影层，并跳过 Pawn/物体的动态日照阴影。不会改变室内照明、屋顶、雾或轮廓。默认关闭。</FZPL_DisableRealtimeSunShadowsTooltip>
+  <FZPL_IdleMovementSection>可选闲逛优化</FZPL_IdleMovementSection>
+  <FZPL_PreventPennedAnimalWandering>阻止圈养区内的我方动物闲逛</FZPL_PreventPennedAnimalWandering>
+  <FZPL_PreventPennedAnimalWanderingTooltip>只替换圈养区内我方动物的纯空闲闲逛。进食、睡眠、求医、被牵引以及恶劣天气寻找屋顶等行为不受影响。默认关闭。</FZPL_PreventPennedAnimalWanderingTooltip>
+  <FZPL_PreventIdleMechWandering>阻止我方机器人无任务时闲逛</FZPL_PreventIdleMechWandering>
+  <FZPL_PreventIdleMechWanderingTooltip>把受控机械体的最终空闲闲逛替换为原地等待。工作、充电、护卫、战斗和战斗机械体巡逻不受影响。默认关闭。</FZPL_PreventIdleMechWanderingTooltip>
   <FZPL_SessionStats>本次会话已跳过的细节绘制 — 人物：{0}；动物：{1}</FZPL_SessionStats>
-  <FZPL_DiagnosticStats>诊断 — 分发器调用：{0}；Pawn 绘制候选：{1}；原版轮廓拒绝：{2}；Camera+ 标记跳过：{3}</FZPL_DiagnosticStats>
+  <FZPL_DiagnosticStats>低频诊断 — 主线程绘制分发：{0}；Pawn 候选：{1}；原版轮廓拒绝：{2}；Camera+ 标记跳过：{3}</FZPL_DiagnosticStats>
+  <FZPL_IdleMovementStats>本次会话已阻止的闲逛 — 圈养动物：{0}；我方机器人：{1}</FZPL_IdleMovementStats>
 </LanguageData>

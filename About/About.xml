@@ -3,7 +3,7 @@
   <name>Far Zoom Pawn LOD</name>
   <author>WorldLeader</author>
   <packageId>worldleader.farzoompawnlod</packageId>
-  <modVersion>1.2.1</modVersion>
+  <modVersion>1.3.0</modVersion>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
@@ -16,11 +16,11 @@ The mod does not alter pawn AI, pathfinding, simulation ticks or save data. It i
 
 An optional setting can disable angle-dependent real-time sun shadows. It hides the dynamic map sun-shadow layer and skips dynamic pawn/object sun shadows without changing indoor lighting, roofs, fog or silhouettes. This option is disabled by default.
 
-Version 1.2.1 adds direct compatibility with Camera+ markers. Camera+ already suppresses its low-level detailed pawn body render and also disables the vanilla silhouette predicate; this edition reuses Camera+'s marker decision to skip the remaining higher-level Pawn draw phase while leaving its marker intact. The settings page reports Camera+ marker skips separately.
+Version 1.3.0 removes atomic operations from the hot rendering path, counts only the main-thread Draw phase, and refreshes displayed diagnostics at most once per second. It also adds two optional, default-off idle-movement optimizations: penned colony animals can wait in place instead of generating ordinary wander paths, and controlled colony mechs can wait in place instead of using their final idle-wander node. Animal shelter-seeking, needs, work, charging, escort, combat and combat-mech patrols remain available.
 
 Requires Harmony. Load after Harmony.
 
-Version: 1.2.1. RimWorld 1.7 only.
+Version: 1.3.0. RimWorld 1.7 only.
 
 
 Far Zoom Pawn LOD 是一个专注于 RimWorld 1.7 的渲染优化模组。在最大镜头缩放下，原版游戏会先正常绘制每个可见 Pawn，再在上面叠加白色轮廓。本模组只在该原版轮廓实际生效时，跳过底层的 Pawn 细节绘制。
@@ -31,11 +31,11 @@ Far Zoom Pawn LOD 是一个专注于 RimWorld 1.7 的渲染优化模组。在最
 
 可选设置可以禁用随太阳角度变化的实时日照阴影。它会隐藏动态地图日照阴影层，并跳过 Pawn/物体的动态日照阴影，但不会改变室内照明、屋顶、雾或轮廓。该选项默认关闭。
 
-1.2.1 加入了对 Camera+ 标记的直接兼容。Camera+ 已经会阻止底层 Pawn 身体细节绘制，同时也会禁用原版轮廓判定；此版本会复用 Camera+ 自己的标记判断，在保留标记的同时跳过剩余的上层 Pawn 绘制阶段。设置页会单独显示 Camera+ 标记跳过次数。
+1.3.0 从高频渲染路径中移除了原子操作，只统计主线程 Draw 阶段，并将设置页诊断显示限制为每秒最多刷新一次。同时新增两个默认关闭的可选空闲移动优化：圈养区内的我方动物可以原地等待，不再生成普通闲逛路径；受控的我方机械体可以原地等待，不再执行最终空闲闲逛节点。动物寻找遮蔽、需求行为、工作、充电、护卫、战斗以及战斗机械体巡逻仍会正常执行。
 
 需要 Harmony，并应在 Harmony 之后加载。
 
-版本：1.2.1。仅支持 RimWorld 1.7。</description>
+版本：1.3.0。仅支持 RimWorld 1.7。</description>
   <modDependencies>
     <li>
       <packageId>brrainz.harmony</packageId>

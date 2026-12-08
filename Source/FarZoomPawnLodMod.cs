@@ -10,6 +10,8 @@ public sealed class FarZoomPawnLodSettings : ModSettings
     public bool optimizeAnimals = true;
     public bool keepSelectedDetailed = true;
     public bool disableRealtimeSunShadows;
+    public bool preventPennedAnimalWandering;
+    public bool preventIdleMechWandering;
 
     public override void ExposeData()
     {
@@ -18,6 +20,8 @@ public sealed class FarZoomPawnLodSettings : ModSettings
         Scribe_Values.Look(ref optimizeAnimals, "optimizeAnimals", true);
         Scribe_Values.Look(ref keepSelectedDetailed, "keepSelectedDetailed", true);
         Scribe_Values.Look(ref disableRealtimeSunShadows, "disableRealtimeSunShadows", false);
+        Scribe_Values.Look(ref preventPennedAnimalWandering, "preventPennedAnimalWandering", false);
+        Scribe_Values.Look(ref preventIdleMechWandering, "preventIdleMechWandering", false);
     }
 }
 
@@ -51,14 +55,24 @@ public sealed class FarZoomPawnLodMod : Mod
         listing.CheckboxLabeled("FZPL_DisableRealtimeSunShadows".Translate(), ref Settings.disableRealtimeSunShadows,
             "FZPL_DisableRealtimeSunShadowsTooltip".Translate());
         listing.GapLine();
+        listing.Label("FZPL_IdleMovementSection".Translate());
+        listing.CheckboxLabeled("FZPL_PreventPennedAnimalWandering".Translate(), ref Settings.preventPennedAnimalWandering,
+            "FZPL_PreventPennedAnimalWanderingTooltip".Translate());
+        listing.CheckboxLabeled("FZPL_PreventIdleMechWandering".Translate(), ref Settings.preventIdleMechWandering,
+            "FZPL_PreventIdleMechWanderingTooltip".Translate());
+        listing.GapLine();
+        FarZoomPawnLodPatch.DisplayStats stats = FarZoomPawnLodPatch.GetDisplayStats();
         listing.Label("FZPL_SessionStats".Translate(
-            FarZoomPawnLodPatch.SkippedHumanlikeDraws,
-            FarZoomPawnLodPatch.SkippedAnimalDraws));
+            stats.SkippedHumanlikes,
+            stats.SkippedAnimals));
         listing.Label("FZPL_DiagnosticStats".Translate(
-            FarZoomPawnLodPatch.DispatcherCalls,
-            FarZoomPawnLodPatch.PawnDrawCandidates,
-            FarZoomPawnLodPatch.SilhouetteRejected,
-            FarZoomPawnLodPatch.CameraPlusMarkerSkips));
+            stats.DrawDispatches,
+            stats.PawnCandidates,
+            stats.SilhouetteRejected,
+            stats.CameraPlusMarkerSkips));
+        listing.Label("FZPL_IdleMovementStats".Translate(
+            IdleWanderPatches.PennedAnimalWaits,
+            IdleWanderPatches.IdleMechWaits));
         listing.End();
     }
 }

@@ -11,6 +11,12 @@
   <FZPL_ShadowSection>Optional shadow optimization</FZPL_ShadowSection>
   <FZPL_DisableRealtimeSunShadows>Disable real-time sun shadows</FZPL_DisableRealtimeSunShadows>
   <FZPL_DisableRealtimeSunShadowsTooltip>Hides the angle-dependent dynamic map sun-shadow layer and skips dynamic pawn/object sun shadows. Indoor lighting, roofs, fog and silhouettes are not changed. Disabled by default.</FZPL_DisableRealtimeSunShadowsTooltip>
+  <FZPL_IdleMovementSection>Optional idle-movement optimization</FZPL_IdleMovementSection>
+  <FZPL_PreventPennedAnimalWandering>Prevent colony animals wandering inside pens</FZPL_PreventPennedAnimalWandering>
+  <FZPL_PreventPennedAnimalWanderingTooltip>Replaces only pure idle wandering for colony animals inside an enclosed pen. Eating, sleeping, medical behavior, roping and seeking roof during dangerous weather are unchanged. Disabled by default.</FZPL_PreventPennedAnimalWanderingTooltip>
+  <FZPL_PreventIdleMechWandering>Prevent colony mechs wandering while idle</FZPL_PreventIdleMechWandering>
+  <FZPL_PreventIdleMechWanderingTooltip>Replaces the final idle wander of controlled mechs with a stationary wait. Work, charging, escort, combat and combat-mech patrols are unchanged. Disabled by default.</FZPL_PreventIdleMechWanderingTooltip>
   <FZPL_SessionStats>Detailed draws skipped this session — humanlikes: {0}; animals: {1}</FZPL_SessionStats>
-  <FZPL_DiagnosticStats>Diagnostics — dispatcher calls: {0}; pawn draw candidates: {1}; vanilla silhouette rejected: {2}; Camera+ marker skips: {3}</FZPL_DiagnosticStats>
+  <FZPL_DiagnosticStats>Low-frequency diagnostics — main-thread draw dispatches: {0}; pawn candidates: {1}; vanilla silhouette rejected: {2}; Camera+ marker skips: {3}</FZPL_DiagnosticStats>
+  <FZPL_IdleMovementStats>Idle wanders prevented this session — penned animals: {0}; colony mechs: {1}</FZPL_IdleMovementStats>
 </LanguageData>
